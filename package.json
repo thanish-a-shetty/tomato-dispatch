@@ -1,0 +1,13 @@
+{
+  "name": "tomato-dispatch",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "bun src/main.ts",
+    "dev": "EVAL_HOOKS=true bun --watch src/main.ts",
+    "test": "bun test --timeout 60000",
+    "simulate": "bun scripts/simulate.ts"
+  },
+  "engines": { "bun": ">=1.4.0" }
+}
