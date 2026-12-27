@@ -6,6 +6,7 @@ import { createHandler, type Route } from "./lib/http";
 import { closeRedis, connectRedis } from "./lib/redis";
 import { dispatchRoutes, startDispatchWorker } from "./modules/dispatch";
 import { locationRoutes, startOfflineSweeper } from "./modules/locations";
+import { supportModels } from "./modules/llm";
 import { opsRoutes } from "./modules/ops";
 import { orderRoutes } from "./modules/orders";
 import { paymentRoutes } from "./modules/payments";
@@ -45,7 +46,7 @@ if (config.role !== "worker") {
     return server.stop();
   });
 }
-log("info", "started", { role: config.role, port: config.port, eval_hooks: config.evalHooks, support: config.anthropicKey ? config.supportModel : "rules only" });
+log("info", "started", { role: config.role, port: config.port, eval_hooks: config.evalHooks, support: supportModels().join(", ") || "rules only" });
 
 let stopping = false;
 async function shutdown(signal: string) {

@@ -64,7 +64,11 @@ export const config = {
   dropHandoverS: 60,
 
   rateLimits: flag("RATE_LIMITS", true),
-  anthropicKey: env.ANTHROPIC_API_KEY,
+  /** Gemini is used if its key is set, otherwise Claude, otherwise the server writes the answers. */
+  geminiKey: env.GEMINI_API_KEY?.trim() || undefined,
+  geminiUrl: env.GEMINI_BASE_URL ?? "https://generativelanguage.googleapis.com",
+  anthropicKey: env.ANTHROPIC_API_KEY?.trim() || undefined,
   anthropicUrl: env.ANTHROPIC_BASE_URL ?? "https://api.anthropic.com",
-  supportModel: env.SUPPORT_MODEL ?? "claude-haiku-5-5",
+  /** Optional, comma separated: models to try in order. */
+  supportModels: (env.SUPPORT_MODEL || undefined)?.split(",").map((m) => m.trim()).filter(Boolean),
 };

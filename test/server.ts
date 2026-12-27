@@ -24,6 +24,8 @@ export async function startServer(port: number, env: Record<string, string> = {}
       ADMIN_EMAIL: "admin@test.local",
       ADMIN_PASSWORD: "admin-password",
       ANTHROPIC_API_KEY: "",
+      GEMINI_API_KEY: "",
+      SUPPORT_MODEL: "",
       REDIS_PREFIX: `test:${port}:`,
       ...env,
     },

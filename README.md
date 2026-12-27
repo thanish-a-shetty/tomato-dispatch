@@ -30,7 +30,7 @@ It runs as one process. `ROLE=api` and `ROLE=worker` split it, and any number of
 | `locations.ts` | Pings, nearest riders, offline detection |
 | `queue.ts`, `dispatch.ts` | Stream consumer, rider choice, offers, accept, expiry |
 | `eta.ts`, `tracking.ts` | Route planning and ETA, SSE |
-| `delays.ts`, `support.ts` | Delay reasons, grounded answers |
+| `delays.ts`, `support.ts`, `llm.ts` | Delay reasons, grounded answers, Gemini and Claude calls |
 | `ops.ts`, `users.ts` | Metrics, accounts, eval hooks |
 
 ## The three walkthrough questions
@@ -90,7 +90,7 @@ es.onmessage = (e) => { const s = JSON.parse(e.data); show(s); if (s.final) es.c
 
 **ETA.** Remaining prep time, distance × 1.35 for roads at 22 km/h, handover time, and the rider's other stops first. It has no traffic data.
 
-**Support.** With `ANTHROPIC_API_KEY`, Claude calls `get_order` and `get_delay_report`, then writes the answer. The server checks that text against the tool results. If it names another status, an invented cause, time, rider or refund, the customer gets a server-written answer from the same data. Without a key, all answers are server-written. `answered_by` says which. The model never chooses the order id.
+**Support.** With `GEMINI_API_KEY` (or `ANTHROPIC_API_KEY`, for Claude), the model calls `get_order` and `get_delay_report`, then writes the answer. The server checks that text against the tool results. If it names another status, an invented cause, time, rider or refund, the customer gets a server-written answer from the same data. Without a key, all answers are server-written. `answered_by` says which. If one Gemini model is unavailable or rate limited, the next is tried; `SUPPORT_MODEL` overrides the list. Google may use free-tier requests to improve its products. The model never chooses the order id.
 
 **If something fails.** Redis down: orders and payments keep working, pings return 503, dispatch resumes when it returns. Worker killed: the stream hands its jobs to another, and a sweep of Postgres re-queues anything lost.
 

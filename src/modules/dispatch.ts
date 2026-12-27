@@ -90,7 +90,7 @@ export async function dispatchOrder(orderId: string): Promise<void> {
     pool.sort((a, b) => a.score - b.score);
 
     // Another order may take a rider's last slot first. That fails cleanly, so try the next rider.
-    for (const c of pool.slice(0, 10)) {
+    for (const c of pool.slice(0, 64)) {
       const result = await tryOffer(orderId, c, surge, distanceM(pickup, drop));
       if (result === "offered" || result === "order_taken") return;
     }
